@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Time Hacker 3000</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+    <!-- Optional: restore saved theme -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("th-theme");
+          if (saved === "neon") document.documentElement.classList.add("theme-neon");
+          // We apply body class below for classic; neon uses the html class above.
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <!-- Default to classic; you can toggle by adding/removing theme-neon on <html> -->
+  <body class="theme-classic">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

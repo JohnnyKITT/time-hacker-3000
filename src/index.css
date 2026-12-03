@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================================================
+   THEMING
+   - Default is CLASSIC (html WITHOUT .theme-neon)
+   - NEON is html.theme-neon
+   - App uses semantic classes: app-bg, app-shell, brand-title,
+     card, card-day, card-night, card-subtle,
+     scrubber-track, scrubber-handle, neon-insert-line,
+     control-input, control-select, control-list, control-item,
+     unit-toggle, theme-toggle
+   =========================================================== */
+
+/* ---------- CLASSIC (matches older amber/indigo) ---------- */
+:root {
+  /* page bg */
+  --bg-start: #fafafa;
+  --bg-end:   #ffffff;
+  --text:     #111827; /* zinc-900-ish */
+  --muted:    #6b7280; /* zinc-500/600 */
+
+  /* card borders / text on cards */
+  --card-border: rgba(0,0,0,0.08);
+  --card-text:   #111827;
+  --card-subtle: #6b7280;
+
+  /* classic day (amber) */
+  --card-day-bg: linear-gradient(135deg, #fff7ed 0%, #fde68a 35%, #fff1d5 100%);
+  --card-day-text:   #1f2937;
+  --card-day-subtle: #7c6a3a;
+
+  /* classic night (indigo) */
+  --card-night-bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #0b1022 100%);
+  --card-night-text:   #e5e7eb;
+  --card-night-subtle: #c7d2fe;
+
+  /* scrubber */
+  --scrubber-track-bg: rgba(107,114,128,0.4);
+  --scrubber-track-border: rgba(107,114,128,0.5);
+  --scrubber-handle-bg: #ffffff;
+  --scrubber-handle-border: rgba(0,0,0,0.2);
+
+  /* insertion line */
+  --insert-line: #f59e0b; /* amber-500 */
+
+  /* controls (inputs/selects/results/unit buttons) */
+  --ctrl-bg:       #ffffff;
+  --ctrl-text:     #111827;
+  --ctrl-border:   rgba(0,0,0,0.12);
+  --ctrl-hover:    #f3f4f6;
+
+  /* inactive pill bg/text (e.g., °F/°C unselected) */
+  --pill-bg:    #f3f4f6;
+  --pill-text:  #374151;
+
+  /* active pill bg/text */
+  --pill-active-bg:   #e5e7eb;
+  --pill-active-text: #111827;
+
+  /* theme toggle */
+  --theme-toggle-bg:   #111827;
+  --theme-toggle-text: #ffffff;
+}
+
+/* ---------- NEON (Time Hacker 3000) ---------- */
+html.theme-neon {
+  /* page bg */
+  --bg-start: #0A0B16; /* th-ink-900 */
+  --bg-end:   #10122A; /* th-ink-800 */
+  --text:     #E8EEFF; /* th-text-hi */
+  --muted:    #9AA6D1; /* th-text-lo */
+
+  --card-border: rgba(255,255,255,0.12);
+  --card-text:   #E8EEFF;
+  --card-subtle: #9AA6D1;
+
+  /* ===== SWAPPED (per request) ===== */
+  /* NEON DAY (colorful 80s gradient) */
+  --card-day-bg: linear-gradient(135deg, #FF2BD1 0%, #7A1FFF 50%, #00E5FF 100%);
+  --card-day-text:   #F6FAFF;
+  --card-day-subtle: #D7E6FF;
+
+  /* NEON NIGHT (cyan plate) — lighter text */
+  --card-night-bg: radial-gradient(100% 120% at 50% 0%,
+    rgba(0,229,255,0.65) 0%,
+    rgba(0,229,255,0.25) 40%,
+    rgba(10,11,22,0.4) 100%
+  ), #022E33;
+  --card-night-text:   #EEF3FF;
+  --card-night-subtle: #C9D8FF;
+
+  /* scrubber */
+  --scrubber-track-bg: rgba(46,211,242,0.28);
+  --scrubber-track-border: rgba(46,211,242,0.6);
+  --scrubber-handle-bg: #E8EEFF;
+  --scrubber-handle-border: rgba(232,238,255,0.25);
+
+  /* insertion line */
+  --insert-line: #FF2BD1; /* neon pink */
+
+  /* controls for dark neon */
+  --ctrl-bg:       #0f162f;          /* deep indigo/blue */
+  --ctrl-text:     #E8EEFF;
+  --ctrl-border:   rgba(255,255,255,0.16);
+  --ctrl-hover:    #121b3a;
+
+  --pill-bg:           #0f162f;
+  --pill-text:         #C7D2FE;
+  --pill-active-bg:    #1e2a56;
+  --pill-active-text:  #E8EEFF;
+
+  --theme-toggle-bg:   #FF2BD1;
+  --theme-toggle-text: #0A0B16;
+}
+
+/* ---------- App wrapper ---------- */
+.app-bg {
+  background: linear-gradient(180deg, var(--bg-start), var(--bg-end));
+  color: var(--text);
+}
+
+/* Safe top padding for status bar/notch (+50px request) */
+.app-shell {
+  padding-top: calc(50px + env(safe-area-inset-top, 0px));
+}
+
+/* ---------- Brand title styles ---------- */
+.brand-title {
+  font-size: clamp(1.35rem, 2vw + 1rem, 2.25rem);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--text);
+}
+html.theme-neon .brand-title {
+  background: linear-gradient(120deg, #FF2BD1 0%, #7A1FFF 45%, #00E5FF 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow:
+    0 0 10px rgba(255,43,209,0.25),
+    0 0 18px rgba(122,31,255,0.22),
+    0 0 26px rgba(0,229,255,0.2);
+}
+
+/* ---------- Cards (no transitions on day/night switch) ---------- */
+.card {
+  position: relative;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  color: var(--card-text);
+  backdrop-filter: blur(6px);
+}
+.card-day   { background: var(--card-day-bg);   color: var(--card-day-text); }
+.card-night { background: var(--card-night-bg); color: var(--card-night-text); }
+
+/* Subtle text (date/units) */
+.card-subtle { color: var(--card-subtle); }
+
+/* Extra readability for NEON NIGHT */
+html.theme-neon .card-night {
+  text-shadow:
+    0 0 6px rgba(46,211,242,0.35),
+    0 0 14px rgba(122,31,255,0.25);
+}
+html.theme-neon .card-night .tabular-nums {
+  text-shadow:
+    0 0 8px rgba(46,211,242,0.6),
+    0 0 18px rgba(122,31,255,0.45),
+    0 0 28px rgba(255,43,209,0.35);
+}
+html.theme-neon .card-night .font-semibold:not(.tabular-nums) {
+  text-shadow:
+    0 0 5px rgba(46,211,242,0.35),
+    0 0 10px rgba(122,31,255,0.25);
+}
+
+/* Make neon DAY subtext (e.g., H/L temps) darker for contrast */
+html.theme-neon .card-day .card-subtle { color: #0d2b34; }
+
+/* ---------- Scrubber ---------- */
+.scrubber-track {
+  background: var(--scrubber-track-bg);
+  border: 1px solid var(--scrubber-track-border);
+  border-radius: 999px;
+}
+.scrubber-track .border-t { border-color: rgba(255,255,255,0.2); }
+.scrubber-handle {
+  background: var(--scrubber-handle-bg);
+  border: 1px solid var(--scrubber-handle-border);
+}
+
+/* ---------- Reorder insertion marker ---------- */
+.neon-insert-line {
+  background: var(--insert-line);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--insert-line) 25%, transparent);
+  border-radius: 999px;
+}
+
+/* ---------- Controls (inputs/selects/results) ---------- */
+.control-input,
+.control-select {
+  background: var(--ctrl-bg);
+  color: var(--ctrl-text);
+  border: 1px solid var(--ctrl-border);
+}
+.control-input::placeholder { color: color-mix(in srgb, var(--ctrl-text) 55%, transparent); }
+
+.control-list {
+  background: var(--ctrl-bg);
+  color: var(--ctrl-text);
+  border: 1px solid var(--ctrl-border);
+}
+.control-item { cursor: pointer; }
+.control-item:hover { background: var(--ctrl-hover); }
+
+/* ---------- Unit toggle ---------- */
+.unit-toggle {
+  border: 1px solid var(--ctrl-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.unit-toggle button {
+  background: var(--pill-bg);
+  color: var(--pill-text);
+}
+.unit-toggle button.is-active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  font-weight: 600;
+}
+
+/* ---------- Theme toggle button ---------- */
+.theme-toggle {
+  position: sticky;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  margin-top: 18px;
+  margin-left: auto;
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--theme-toggle-bg);
+  color: var(--theme-toggle-text);
+  border-radius: 999px;
+  padding: 8px 14px;
+  border: 1px solid var(--ctrl-border);
+  box-shadow: 0 6px 22px rgba(0,0,0,0.25);
+}
+.theme-toggle:hover { filter: brightness(1.05); }
+
+/* ---------- Small helpers ---------- */
+.border { border-color: var(--card-border); }
+
+/* Neon-only background fix for the “Add TZ + city search” box */
+html.theme-neon .controls-panel {
+  background: var(--ctrl-bg) !important;
+}
